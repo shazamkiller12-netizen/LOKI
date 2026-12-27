@@ -11,7 +11,7 @@
 			android:title="@string/color_theme" />
 
 		<ListPreference
-			android:defaultValue="-1"
+			android:defaultValue="2"
 			android:entries="@array/themes"
 			android:entryValues="@array/values_theme"
 			android:icon="@drawable/ic_theme_mode"
@@ -164,6 +164,7 @@
 
 		<SwitchPreferenceCompat
 			android:icon="@drawable/ic_nav_bar"
+			android:defaultValue="true"
 			android:key="floating_nav"
 			android:summary="@string/floating_nav_bar_summary"
 			android:title="@string/floating_nav_bar" />
@@ -183,7 +184,7 @@
 			android:title="@string/main_screen_fab" />
 
 		<SwitchPreferenceCompat
-			android:defaultValue="false"
+			android:defaultValue="true"
 			android:icon="@drawable/ic_alert_outline"
 			android:key="exit_confirm"
 			android:summary="@string/exit_confirmation_summary"

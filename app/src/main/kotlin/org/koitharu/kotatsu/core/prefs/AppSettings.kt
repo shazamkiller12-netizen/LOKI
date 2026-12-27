@@ -78,7 +78,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 
 	val theme: Int
 		get() = prefs.getString(KEY_THEME, null)?.toIntOrNull()
-			?: AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+			?: AppCompatDelegate.MODE_NIGHT_YES
 
 	val colorScheme: ColorScheme
 		get() = prefs.getEnumValue(KEY_COLOR_THEME, ColorScheme.default)
@@ -111,7 +111,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		get() = if (prefs.contains(KEY_FLOATING_NAV)) {
 			prefs.getBoolean(KEY_FLOATING_NAV, false)
 		} else {
-			colorScheme == ColorScheme.EXPRESSIVE
+			true
 		}
 
 	val isMainFabEnabled: Boolean
@@ -376,7 +376,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		get() = prefs.getBoolean(KEY_MIRROR_SWITCHING, false)
 
 	val isExitConfirmationEnabled: Boolean
-		get() = prefs.getBoolean(KEY_EXIT_CONFIRM, false)
+		get() = prefs.getBoolean(KEY_EXIT_CONFIRM, true)
 
 	val isDynamicShortcutsEnabled: Boolean
 		get() = prefs.getBoolean(KEY_SHORTCUTS, true)
@@ -452,7 +452,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		set(value) = prefs.edit { putLong(KEY_ACTIVE_SOURCE_PRESET, value) }
 
 	val isPagesNumbersEnabled: Boolean
-		get() = prefs.getBoolean(KEY_PAGES_NUMBERS, false)
+		get() = prefs.getBoolean(KEY_PAGES_NUMBERS, true)
 
 	val screenshotsPolicy: ScreenshotsPolicy
 		get() = prefs.getEnumValue(KEY_SCREENSHOTS_POLICY, ScreenshotsPolicy.ALLOW)
@@ -514,6 +514,14 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 			}
 			return string.split(',').mapToSet { it.trim() }
 		}
+
+	/** Extra darkening drawn over pages, in percent. */
+	val readerNightDim: Int
+		get() = prefs.getInt(KEY_READER_NIGHT_DIM, 0).coerceIn(0, 80)
+
+	/** Strength of the amber tint drawn over pages, in percent. */
+	val readerWarmLight: Int
+		get() = prefs.getInt(KEY_READER_WARM_LIGHT, 0).coerceIn(0, 100)
 
 	val isReaderBarEnabled: Boolean
 		get() = prefs.getBoolean(KEY_READER_BAR, true)
@@ -1084,6 +1092,8 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		const val KEY_EXIT_CONFIRM = "exit_confirm"
 		const val KEY_INCOGNITO_MODE = "incognito"
 		const val KEY_READER_MULTITASK = "reader_multitask"
+		const val KEY_READER_NIGHT_DIM = "reader_night_dim"
+		const val KEY_READER_WARM_LIGHT = "reader_warm_light"
 		const val KEY_READER_BAR = "reader_bar"
 		const val KEY_READER_BAR_TRANSPARENT = "reader_bar_transparent"
 		const val KEY_READER_CHAPTER_TOAST = "reader_chapter_toast"

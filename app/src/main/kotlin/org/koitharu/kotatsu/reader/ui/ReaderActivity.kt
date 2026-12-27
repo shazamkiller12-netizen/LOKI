@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.reader.ui
 
+import androidx.core.graphics.ColorUtils
 import android.app.assist.AssistContent
 import android.content.DialogInterface
 import android.content.Intent
@@ -144,6 +145,7 @@ class ReaderActivity :
     private val hideUiRunnable = Runnable { setUiIsVisible(false) }
     private val hideEInkFlashRunnable = Runnable { einkFlashView.isVisible = false }
     private lateinit var einkFlashView: View
+    private lateinit var pageTintView: View
     private var eInkFlashCounter = 0
 
     // Tracks whether the foldable device is in an unfolded state (half-opened or flat)
@@ -162,6 +164,7 @@ class ReaderActivity :
         setContentView(ActivityReaderBinding.inflate(layoutInflater))
         readerManager = ReaderManager(supportFragmentManager, viewBinding.container, settings)
         einkFlashView = createEInkFlashView()
+        pageTintView = createPageTintView()
         setDisplayHomeAsUp(isEnabled = true, showUpAsClose = false)
         touchHelper = TapGridDispatcher(viewBinding.root, this)
         // The width is read each time it is asked for, so that turning the phone is followed
@@ -280,6 +283,7 @@ class ReaderActivity :
         if (isHandedOver) {
             return
         }
+        applyPageTint()
         paceTracker.refresh()
     }
 
@@ -298,6 +302,26 @@ class ReaderActivity :
         if (!isHandedOver) {
             viewModel.onStop()
         }
+    }
+
+    // A plain view just above the pages and below the bars; it takes no touches
+    private fun createPageTintView(): View {
+        val view = View(this)
+        val parent = viewBinding.container.parent as ViewGroup
+        parent.addView(
+            view,
+            parent.indexOfChild(viewBinding.container) + 1,
+            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
+        )
+        return view
+    }
+
+    private fun applyPageTint() {
+        val warm = Color.argb(settings.readerWarmLight * 64 / 100, 255, 140, 0)
+        val dim = Color.argb(settings.readerNightDim * 255 / 100, 0, 0, 0)
+        val tint = ColorUtils.compositeColors(dim, warm)
+        pageTintView.setBackgroundColor(tint)
+        pageTintView.isVisible = Color.alpha(tint) != 0
     }
 
     private fun openTextReader() {

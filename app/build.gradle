@@ -51,11 +51,11 @@ android {
     }
 
     defaultConfig {
-		applicationId 'io.github.kotatsuredo.kotatsu'
+		applicationId 'app.loki.reader'
 		minSdk = 23
 		targetSdk = 37
-		versionCode = 2054
-        versionName = '9.9.2'
+		versionCode = 1
+        versionName = '1.0.0'
 		generatedDensities = []
 		ndk {
 			// ARM only. x86 and x86_64 devices - Intel Chromebooks, emulators, BlueStacks - run these
@@ -98,7 +98,7 @@ android {
 		// environment, or set the key to `none` to take no parsers from anywhere.
 		def parsersBundleUrl = readSecret('parsers_bundle_url', 'PARSERS_BUNDLE_URL')
 			?: 'https://github.com/Kotatsu-Redo/kotatsu-parsers-redo/releases/download/parsers-bundle'
-		def parsersBundleKey = readSecret('parsers_bundle_key', 'PARSERS_BUNDLE_KEY') ?: parsersBundlePublicKey
+		def parsersBundleKey = readSecret('parsers_bundle_key', 'PARSERS_BUNDLE_KEY') ?: 'none'
 		if (parsersBundleKey == 'none') {
 			parsersBundleKey = ''
 		}

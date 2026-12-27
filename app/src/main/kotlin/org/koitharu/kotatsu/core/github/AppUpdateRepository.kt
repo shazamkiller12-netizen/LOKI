@@ -148,7 +148,8 @@ class AppUpdateRepository @Inject constructor(
 
 	@Suppress("KotlinConstantConditions")
     fun isUpdateSupported(): Boolean {
-		return true
+		// Loki has no release feed of its own; the original project's APKs must not be offered here
+		return false
 	}
 
 	private inline fun JSONArray.find(predicate: (JSONObject) -> Boolean): JSONObject? {
