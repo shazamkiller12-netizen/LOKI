@@ -13,6 +13,10 @@ Keep the keystore file and its password: updates must be signed with the same on
 Open the Actions tab, pick "Build Loki APK", and download `Loki-apk` from a finished run.
 This is a test build ("Loki Dev"). Each run signs it with a new temporary key, so back up and uninstall before installing a newer one.
 
+## Updates from inside the app
+With the repository secrets LOKI_KEYSTORE_BASE64 and LOKI_KEYSTORE_PASSWORD set, every push to `loki` publishes a
+signed release, and the installed app offers it. Never commit the keystore. Losing it means reinstalling.
+
 ## Move your library
 In the old app: Settings > Backup and restore > create a backup. In Loki: restore that file.
 A restored backup may bring the old theme and settings with it; pick the Loki theme under Appearance.
@@ -29,7 +33,7 @@ A restored backup may bring the old theme and settings with it; pick the Loki th
 - Shorter settings screen, with the rest under "More settings"
 - Defaults: floating navigation bar, exit confirmation, page numbers
 - Reader: Night dimmer and Warm light sliders (Settings > Reader; comic reader only, not text books)
-- App update check turned off
+- App updates come from this repository's releases
 - Access password asked on first launch (hash in main/ui/protect/PassKey.kt)
 - Reader: dim only at night, eye break reminder, sleep timer
 - Removed the original project's Discord workflows

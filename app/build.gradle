@@ -54,8 +54,10 @@ android {
 		applicationId 'app.loki.reader'
 		minSdk = 23
 		targetSdk = 37
-		versionCode = 1
-        versionName = '1.0.0'
+		// GitHub passes its run number so that every published build is newer than the last
+		def lokiBuild = System.getenv('LOKI_BUILD')
+		versionCode = lokiBuild ? lokiBuild.toInteger() : 1
+		versionName = "1.0.${lokiBuild ?: 0}"
 		generatedDensities = []
 		ndk {
 			// ARM only. x86 and x86_64 devices - Intel Chromebooks, emulators, BlueStacks - run these
@@ -105,11 +107,25 @@ android {
 		buildConfigField 'String', 'PARSERS_BUNDLE_URL', "\"${parsersBundleUrl}\""
 		buildConfigField 'String', 'PARSERS_BUNDLE_KEY', "\"${parsersBundleKey}\""
 	}
+	def lokiKeystore = System.getenv('LOKI_KEYSTORE_FILE')
+	signingConfigs {
+		if (lokiKeystore) {
+			loki {
+				storeFile file(lokiKeystore)
+				storePassword System.getenv('LOKI_KEYSTORE_PASSWORD')
+				keyAlias 'loki'
+				keyPassword System.getenv('LOKI_KEYSTORE_PASSWORD')
+			}
+		}
+	}
 	buildTypes {
 		debug {
 			applicationIdSuffix = '.debug'
 		}
 		release {
+			if (lokiKeystore) {
+				signingConfig signingConfigs.loki
+			}
 			minifyEnabled true
 			shrinkResources true
 			proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

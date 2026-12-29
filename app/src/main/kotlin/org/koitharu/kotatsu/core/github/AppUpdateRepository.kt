@@ -75,7 +75,7 @@ class AppUpdateRepository @Inject constructor(
 
 			val asset = assets?.find { jo ->
 				val contentType = jo.optString("content_type")
-				val matches = contentType == CONTENT_TYPE_APK
+				val matches = contentType == CONTENT_TYPE_APK || jo.optString("name").endsWith(".apk")
 				android.util.Log.d("UPDATE_DEBUG", "  Checking asset content_type: '$contentType' == '$CONTENT_TYPE_APK' -> $matches")
 				matches
 			}
@@ -148,8 +148,8 @@ class AppUpdateRepository @Inject constructor(
 
 	@Suppress("KotlinConstantConditions")
     fun isUpdateSupported(): Boolean {
-		// Loki has no release feed of its own; the original project's APKs must not be offered here
-		return false
+		// Only the signed release build can be replaced by the APKs published on Loki's releases page
+		return BuildConfig.BUILD_TYPE == BUILD_TYPE_RELEASE
 	}
 
 	private inline fun JSONArray.find(predicate: (JSONObject) -> Boolean): JSONObject? {
