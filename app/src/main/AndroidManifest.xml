@@ -90,6 +90,10 @@
 			so it is not around to host this.
 		-->
 		<activity
+			android:name="org.koitharu.kotatsu.main.ui.protect.PassKeyActivity"
+			android:exported="false"
+			android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+		<activity
 			android:name="org.koitharu.kotatsu.core.ui.CrashReportActivity"
 			android:excludeFromRecents="true"
 			android:exported="false"

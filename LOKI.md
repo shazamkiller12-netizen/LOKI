@@ -24,6 +24,8 @@ A restored backup may bring the old theme and settings with it; pick the Loki th
 - Defaults: floating navigation bar, exit confirmation, page numbers
 - Reader: Night dimmer and Warm light sliders (Settings > Reader; comic reader only, not text books)
 - App update check turned off
+- Access password asked on first launch (hash in main/ui/protect/PassKey.kt)
+- Reader: dim only at night, eye break reminder, sleep timer
 - Removed the original project's Discord workflows
 - Downloaded source (parser) updates turned off, as the original asks of forks. Sources built into the app still work.
   To get newer ones, bump `parsers` in gradle/libs.versions.toml and rebuild.

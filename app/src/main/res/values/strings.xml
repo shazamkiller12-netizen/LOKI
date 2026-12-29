@@ -1610,7 +1610,6 @@ Optional — skip it and you appear as anon.</string>
     <string name="text_reader_lookup_empty">No result found for \"%1$s\".</string>
     <string name="text_reader_lookup_error">Could not look up text. Check your connection or try another app.</string>
     <string name="text_reader_open_external_lookup">Open in another app</string>
-    <string name="text_reader_brightness">Brightness: %1$d%%</string>
     <string name="text_reader_pull_next">Pull up for next chapter</string>
     <string name="text_reader_speech_channel">Read aloud</string>
     <string name="text_reader_speech_paused">Paused</string>
@@ -1721,4 +1720,25 @@ Optional — skip it and you appear as anon.</string>
 	<string name="settings_group_more">More settings</string>
 	<string name="reader_night_dim">Night dimmer</string>
 	<string name="reader_warm_light">Warm light</string>
+	<string name="passkey_hint">Access password</string>
+	<string name="passkey_unlock">Unlock</string>
+	<string name="passkey_wrong">Wrong password</string>
+	<string name="reader_dim_night_only">Dim only at night (21:00 to 07:00)</string>
+	<string name="reader_break_reminder">Eye break reminder</string>
+	<string name="reader_break_message">Time to rest your eyes for a moment</string>
+	<string name="reader_sleep_timer">Sleep timer (closes the reader)</string>
+	<string-array name="reader_timer_names">
+		<item>Off</item>
+		<item>15 minutes</item>
+		<item>30 minutes</item>
+		<item>45 minutes</item>
+		<item>60 minutes</item>
+	</string-array>
+	<string-array name="reader_timer_values" translatable="false">
+		<item>0</item>
+		<item>15</item>
+		<item>30</item>
+		<item>45</item>
+		<item>60</item>
+	</string-array>
 </resources>

@@ -1,5 +1,8 @@
 package org.koitharu.kotatsu.reader.ui
 
+import android.widget.Toast
+import android.os.Looper
+import android.os.Handler
 import androidx.core.graphics.ColorUtils
 import android.app.assist.AssistContent
 import android.content.DialogInterface
@@ -146,6 +149,7 @@ class ReaderActivity :
     private val hideEInkFlashRunnable = Runnable { einkFlashView.isVisible = false }
     private lateinit var einkFlashView: View
     private lateinit var pageTintView: View
+    private val timerHandler = Handler(Looper.getMainLooper())
     private var eInkFlashCounter = 0
 
     // Tracks whether the foldable device is in an unfolded state (half-opened or flat)
@@ -284,10 +288,12 @@ class ReaderActivity :
             return
         }
         applyPageTint()
+        startReaderTimers()
         paceTracker.refresh()
     }
 
     override fun onPause() {
+        timerHandler.removeCallbacksAndMessages(null)
         super.onPause()
         if (isHandedOver) {
             return
@@ -318,10 +324,31 @@ class ReaderActivity :
 
     private fun applyPageTint() {
         val warm = Color.argb(settings.readerWarmLight * 64 / 100, 255, 140, 0)
-        val dim = Color.argb(settings.readerNightDim * 255 / 100, 0, 0, 0)
+        val hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        val dimActive = !settings.isReaderDimNightOnly || hour >= 21 || hour < 7
+        val dim = Color.argb(if (dimActive) settings.readerNightDim * 255 / 100 else 0, 0, 0, 0)
         val tint = ColorUtils.compositeColors(dim, warm)
         pageTintView.setBackgroundColor(tint)
         pageTintView.isVisible = Color.alpha(tint) != 0
+    }
+
+    // Both timers count continuous time in the reader and restart when it is left
+    private fun startReaderTimers() {
+        timerHandler.removeCallbacksAndMessages(null)
+        val breakMs = settings.readerBreakMinutes * 60_000L
+        if (breakMs > 0) {
+            val reminder = object : Runnable {
+                override fun run() {
+                    Toast.makeText(this@ReaderActivity, R.string.reader_break_message, Toast.LENGTH_LONG).show()
+                    timerHandler.postDelayed(this, breakMs)
+                }
+            }
+            timerHandler.postDelayed(reminder, breakMs)
+        }
+        val sleepMs = settings.readerSleepMinutes * 60_000L
+        if (sleepMs > 0) {
+            timerHandler.postDelayed({ finish() }, sleepMs)
+        }
     }
 
     private fun openTextReader() {

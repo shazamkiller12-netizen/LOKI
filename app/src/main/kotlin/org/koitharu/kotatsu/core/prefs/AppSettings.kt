@@ -523,6 +523,15 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 	val readerWarmLight: Int
 		get() = prefs.getInt(KEY_READER_WARM_LIGHT, 0).coerceIn(0, 100)
 
+	val isReaderDimNightOnly: Boolean
+		get() = prefs.getBoolean("reader_dim_night_only", false)
+
+	val readerBreakMinutes: Int
+		get() = prefs.getString("reader_break_reminder", null)?.toIntOrNull() ?: 0
+
+	val readerSleepMinutes: Int
+		get() = prefs.getString("reader_sleep_timer", null)?.toIntOrNull() ?: 0
+
 	val isReaderBarEnabled: Boolean
 		get() = prefs.getBoolean(KEY_READER_BAR, true)
 

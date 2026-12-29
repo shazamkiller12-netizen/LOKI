@@ -56,6 +56,13 @@
 	<PreferenceCategory android:key="group_more" app:initialExpandedChildrenCount="0" android:title="@string/settings_group_more">
 
 		<PreferenceScreen
+			android:fragment="org.koitharu.kotatsu.sourcescore.ui.CommunitySettingsFragment"
+			android:icon="@drawable/ic_comment"
+			android:key="community"
+			android:summary="@string/community_summary"
+			android:title="@string/community" />
+
+		<PreferenceScreen
 			android:fragment="org.koitharu.kotatsu.settings.SuggestionsSettingsFragment"
 			android:icon="@drawable/ic_suggestion"
 			android:key="suggestions"

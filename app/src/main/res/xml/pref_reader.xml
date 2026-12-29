@@ -158,6 +158,27 @@
 			app:defaultValue="0" />
 
 		<SwitchPreferenceCompat
+			android:defaultValue="false"
+			android:key="reader_dim_night_only"
+			android:title="@string/reader_dim_night_only" />
+
+		<ListPreference
+			android:defaultValue="0"
+			android:entries="@array/reader_timer_names"
+			android:entryValues="@array/reader_timer_values"
+			android:key="reader_break_reminder"
+			android:title="@string/reader_break_reminder"
+			app:useSimpleSummaryProvider="true" />
+
+		<ListPreference
+			android:defaultValue="0"
+			android:entries="@array/reader_timer_names"
+			android:entryValues="@array/reader_timer_values"
+			android:key="reader_sleep_timer"
+			android:title="@string/reader_sleep_timer"
+			app:useSimpleSummaryProvider="true" />
+
+		<SwitchPreferenceCompat
 			android:defaultValue="true"
 			android:icon="@drawable/ic_fullscreen"
 			android:key="reader_fullscreen"
