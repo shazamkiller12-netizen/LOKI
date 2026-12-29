@@ -10,6 +10,8 @@ class ReadingSession(private val maxGapMs: Long = 5 * 60_000L) {
 	private var resumedAt: Long? = null
 	private var pausedAt: Long? = null
 	private var lastBreakAt = 0L
+	private var sleepLimitMs = 0L
+	private var sleepFrom = 0L
 
 	fun resume(now: Long) {
 		if (resumedAt != null) return
@@ -37,7 +39,22 @@ class ReadingSession(private val maxGapMs: Long = 5 * 60_000L) {
 		return true
 	}
 
+	/**
+	 * True when [limitMs] of reading has passed since the sleep timer was set, so that turning the timer on
+	 * in the middle of a long session does not close the reader at once. Starts a new session when due.
+	 */
+	fun takeSleepDue(now: Long, limitMs: Long): Boolean {
+		if (limitMs != sleepLimitMs) {
+			sleepLimitMs = limitMs
+			sleepFrom = elapsed(now)
+		}
+		if (limitMs <= 0 || elapsed(now) - sleepFrom < limitMs) return false
+		reset()
+		return true
+	}
+
 	fun reset() {
+		sleepFrom = 0L
 		readMs = 0L
 		lastBreakAt = 0L
 		resumedAt = null

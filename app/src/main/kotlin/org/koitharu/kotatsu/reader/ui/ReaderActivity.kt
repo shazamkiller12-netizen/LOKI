@@ -341,9 +341,7 @@ class ReaderActivity :
             val now = SystemClock.elapsedRealtime()
             val session = ReadingSession.shared
             applyPageTint()
-            val sleepMs = settings.readerSleepMinutes * 60_000L
-            if (sleepMs > 0 && session.elapsed(now) >= sleepMs) {
-                session.reset()
+            if (session.takeSleepDue(now, settings.readerSleepMinutes * 60_000L)) {
                 finish()
                 return
             }

@@ -17,6 +17,12 @@ This is a test build ("Loki Dev"). Each run signs it with a new temporary key, s
 In the old app: Settings > Backup and restore > create a backup. In Loki: restore that file.
 A restored backup may bring the old theme and settings with it; pick the Loki theme under Appearance.
 
+## Fixes (29 December 2026)
+- Test build no longer reuses the original app's sync IDs (could block installing next to Kotatsu)
+- Sleep timer counts from when you turn it on, not from the start of the reading session
+- A full phone no longer crashes the password screen
+- GitHub build also runs the unit tests
+
 ## Changes (27 December 2026)
 - Name, app ID (app.loki.reader), icon; installs next to the original
 - Loki dark teal neon theme, dark mode by default

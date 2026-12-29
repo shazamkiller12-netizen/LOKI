@@ -35,4 +35,25 @@ class ReadingSessionTest {
 		assertTrue(session.takeBreakDue(120, 60))
 		assertFalse(session.takeBreakDue(500, 0))
 	}
+
+	@Test
+	fun `sleep timer counts from when it was set`() {
+		val session = ReadingSession()
+		session.resume(0)
+		assertFalse(session.takeSleepDue(0, 0))
+		assertFalse(session.takeSleepDue(400, 300))
+		assertFalse(session.takeSleepDue(699, 300))
+		assertTrue(session.takeSleepDue(700, 300))
+	}
+
+	@Test
+	fun `sleep timer starts over with a new session`() {
+		val session = ReadingSession()
+		session.resume(0)
+		assertFalse(session.takeSleepDue(0, 300))
+		assertTrue(session.takeSleepDue(300, 300))
+		session.resume(1000)
+		assertFalse(session.takeSleepDue(1299, 300))
+		assertTrue(session.takeSleepDue(1300, 300))
+	}
 }
