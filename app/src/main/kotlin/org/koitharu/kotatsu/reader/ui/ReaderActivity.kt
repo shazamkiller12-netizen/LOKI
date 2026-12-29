@@ -1,5 +1,7 @@
 package org.koitharu.kotatsu.reader.ui
 
+import org.koitharu.kotatsu.reader.domain.ReadingSession
+import android.os.SystemClock
 import android.widget.Toast
 import android.os.Looper
 import android.os.Handler
@@ -287,13 +289,14 @@ class ReaderActivity :
         if (isHandedOver) {
             return
         }
-        applyPageTint()
-        startReaderTimers()
+        ReadingSession.shared.resume(SystemClock.elapsedRealtime())
+        readerTick.run()
         paceTracker.refresh()
     }
 
     override fun onPause() {
-        timerHandler.removeCallbacksAndMessages(null)
+        timerHandler.removeCallbacks(readerTick)
+        ReadingSession.shared.pause(SystemClock.elapsedRealtime())
         super.onPause()
         if (isHandedOver) {
             return
@@ -332,22 +335,24 @@ class ReaderActivity :
         pageTintView.isVisible = Color.alpha(tint) != 0
     }
 
-    // Both timers count continuous time in the reader and restart when it is left
-    private fun startReaderTimers() {
-        timerHandler.removeCallbacksAndMessages(null)
-        val breakMs = settings.readerBreakMinutes * 60_000L
-        if (breakMs > 0) {
-            val reminder = object : Runnable {
-                override fun run() {
-                    Toast.makeText(this@ReaderActivity, R.string.reader_break_message, Toast.LENGTH_LONG).show()
-                    timerHandler.postDelayed(this, breakMs)
-                }
+    // Runs while the reader is on screen: keeps the night tint current and watches the session limits
+    private val readerTick = object : Runnable {
+        override fun run() {
+            val now = SystemClock.elapsedRealtime()
+            val session = ReadingSession.shared
+            applyPageTint()
+            val sleepMs = settings.readerSleepMinutes * 60_000L
+            if (sleepMs > 0 && session.elapsed(now) >= sleepMs) {
+                session.reset()
+                finish()
+                return
             }
-            timerHandler.postDelayed(reminder, breakMs)
-        }
-        val sleepMs = settings.readerSleepMinutes * 60_000L
-        if (sleepMs > 0) {
-            timerHandler.postDelayed({ finish() }, sleepMs)
+            if (session.takeBreakDue(now, settings.readerBreakMinutes * 60_000L)) {
+                val minutes = (session.elapsed(now) / 60_000L).toInt()
+                val message = getString(R.string.reader_break_message, minutes)
+                Toast.makeText(this@ReaderActivity, message, Toast.LENGTH_LONG).show()
+            }
+            timerHandler.postDelayed(this, 30_000L)
         }
     }
 

@@ -78,9 +78,9 @@ class SettingsLayoutTest {
 	}
 
 	@Test
-	fun `the first screen has four headings and thirteen entries`() {
+	fun `the first screen has three headings and thirteen entries`() {
 		val root = entries.filter { it.file == "pref_root.xml" }
-		assertEquals(4, root.count { it.element.tagName == "PreferenceCategory" })
+		assertEquals(3, root.count { it.element.tagName == "PreferenceCategory" })
 		assertEquals(13, root.count { it.isLink })
 		assertTrue(root.filter { it.isLink }.all { (it.element.parentNode as Element).tagName == "PreferenceCategory" })
 	}

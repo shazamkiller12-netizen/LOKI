@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.text.InputType
 import android.view.Gravity
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -19,19 +20,24 @@ class PassKeyActivity : Activity() {
 		super.onCreate(savedInstanceState)
 		window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
 		val input = EditText(this).apply {
+			id = android.R.id.edit // lets the typed text survive rotation
+			imeOptions = EditorInfo.IME_ACTION_DONE
 			hint = getString(R.string.passkey_hint)
 			inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
 		}
 		val button = Button(this).apply {
 			setText(R.string.passkey_unlock)
 			setOnClickListener {
-				if (PassKey.tryGrant(context, input.text.toString())) {
+				if (PassKey.tryGrant(context, input.text.toString().trim())) {
 					intent.getParcelableExtraCompat<Intent>(EXTRA_INTENT)?.let(::startActivity)
 					finish()
 				} else {
 					input.error = getString(R.string.passkey_wrong)
 				}
 			}
+		}
+		input.setOnEditorActionListener { _, actionId, _ ->
+			(actionId == EditorInfo.IME_ACTION_DONE).also { if (it) button.performClick() }
 		}
 		val padding = (32 * resources.displayMetrics.density).toInt()
 		setContentView(
