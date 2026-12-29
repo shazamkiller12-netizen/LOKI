@@ -2431,8 +2431,11 @@ class TextReaderActivity : BaseFullscreenActivity<ActivityTextReaderBinding>(), 
 
 	private fun selectSearchHit(index: Int, collapseResults: Boolean) {
 		val hit = searchHits.getOrNull(index) ?: return
+		val previous = searchHitIndex
 		searchHitIndex = index
-		searchAdapter?.notifyDataSetChanged()
+		// Only the two affected rows change; the payload avoids a fade flash.
+		if (previous >= 0) searchAdapter?.notifyItemChanged(previous, Unit)
+		searchAdapter?.notifyItemChanged(index, Unit)
 		viewBinding.labelSearchCount.isVisible = true
 		viewBinding.labelSearchCount.text = "${index + 1} / ${searchHits.size}"
 		if (collapseResults) {

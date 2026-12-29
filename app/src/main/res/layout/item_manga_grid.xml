@@ -7,6 +7,7 @@
 	android:layout_height="wrap_content"
 	android:layout_margin="2dp"
 	android:background="@drawable/custom_selectable_item_background"
+	android:stateListAnimator="@animator/card_press"
 	android:clipChildren="false"
 	android:orientation="vertical"
 	android:padding="6dp"
