@@ -23,6 +23,12 @@
 			android:key="appearance"
 			android:title="@string/appearance" />
 
+		<SwitchPreferenceCompat
+			android:key="show_adult_section"
+			android:persistent="false"
+			android:summary="@string/show_adult_section_summary"
+			android:title="@string/show_adult_section" />
+
 	</PreferenceCategory>
 
 	<PreferenceCategory android:title="@string/settings_group_data">

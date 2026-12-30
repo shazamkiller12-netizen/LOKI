@@ -10,6 +10,7 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.preference.Preference
+import androidx.preference.SwitchPreferenceCompat
 import dagger.hilt.android.AndroidEntryPoint
 import org.koitharu.kotatsu.BuildConfig
 import org.koitharu.kotatsu.R
@@ -47,6 +48,11 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 			isVisible = false
 			title = getString(R.string.wrap_banner_title, WrapAvailability.WRAP_YEAR)
 		}
+		// The same setting as "Disable NSFW" under Privacy, shown the other way round
+		findPreference<SwitchPreferenceCompat>(KEY_SHOW_ADULT)?.setOnPreferenceChangeListener { _, value ->
+			settings.isNsfwContentDisabled = value != true
+			true
+		}
 		applyExpressiveIconBackgrounds()
 	}
 
@@ -72,6 +78,7 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 
 	override fun onResume() {
 		super.onResume()
+		findPreference<SwitchPreferenceCompat>(KEY_SHOW_ADULT)?.isChecked = !settings.isNsfwContentDisabled
 		findPreference<Preference>(AppSettings.KEY_SUGGESTIONS)?.setSummary(
 			if (settings.isSuggestionsEnabled) R.string.enabled else R.string.disabled,
 		)
@@ -142,5 +149,6 @@ class RootSettingsFragment : BasePreferenceFragment(0) {
 	private companion object {
 
 		const val KEY_WRAP = "wrap"
+		const val KEY_SHOW_ADULT = "show_adult_section"
 	}
 }

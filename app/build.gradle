@@ -330,7 +330,6 @@ dependencies {
 	implementation libs.conscrypt.android
 	implementation libs.onnxruntime.android
 
-	debugImplementation libs.leakcanary.android
 	nightlyImplementation libs.leakcanary.android
 	debugImplementation libs.workinspector
 

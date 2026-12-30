@@ -1741,4 +1741,6 @@ Optional — skip it and you appear as anon.</string>
 		<item>45</item>
 		<item>60</item>
 	</string-array>
+	<string name="show_adult_section">Show hentai section</string>
+	<string name="show_adult_section_summary">Hentai sources and 18+ manga</string>
 </resources>
