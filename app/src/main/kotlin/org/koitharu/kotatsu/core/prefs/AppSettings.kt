@@ -67,6 +67,13 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 			val initialScheme = if (isExistingInstall) ColorScheme.legacyDefault else ColorScheme.default
 			prefs.edit { putEnumValue(KEY_COLOR_THEME, initialScheme) }
 		}
+		// Move those still on the previous Loki default to the new look, once
+		if (!prefs.getBoolean("cyber_theme_applied", false)) {
+			if (prefs.getString(KEY_COLOR_THEME, null) == ColorScheme.LOKI.name) {
+				prefs.edit { putEnumValue(KEY_COLOR_THEME, ColorScheme.CYBERPUNK) }
+			}
+			prefs.edit { putBoolean("cyber_theme_applied", true) }
+		}
 		if (prefs.contains(KEY_DISCORD_TOKEN_LEGACY)) {
 			prefs.edit { remove(KEY_DISCORD_TOKEN_LEGACY) }
 		}
@@ -522,6 +529,9 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 	/** Strength of the amber tint drawn over pages, in percent. */
 	val readerWarmLight: Int
 		get() = prefs.getInt(KEY_READER_WARM_LIGHT, 0).coerceIn(0, 100)
+
+	val isCyberEffectsEnabled: Boolean
+		get() = prefs.getBoolean("cyber_effects", true)
 
 	val isReaderDimNightOnly: Boolean
 		get() = prefs.getBoolean("reader_dim_night_only", false)

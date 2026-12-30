@@ -490,4 +490,77 @@
 		<item name="colorSurfaceContainerHigh">@color/loki_surfaceContainerHigh</item>
 		<item name="colorSurfaceContainerHighest">@color/loki_surfaceContainerHighest</item>
 	</style>
+	<style name="ThemeOverlay.Kotatsu.Cyberpunk">
+		<item name="colorPrimary">@color/cyber_primary</item>
+		<item name="colorOnPrimary">@color/cyber_onPrimary</item>
+		<item name="colorPrimaryContainer">@color/cyber_primaryContainer</item>
+		<item name="colorOnPrimaryContainer">@color/cyber_onPrimaryContainer</item>
+		<item name="colorSecondary">@color/cyber_secondary</item>
+		<item name="colorOnSecondary">@color/cyber_onSecondary</item>
+		<item name="colorSecondaryContainer">@color/cyber_secondaryContainer</item>
+		<item name="colorOnSecondaryContainer">@color/cyber_onSecondaryContainer</item>
+		<item name="colorTertiary">@color/cyber_tertiary</item>
+		<item name="colorOnTertiary">@color/cyber_onTertiary</item>
+		<item name="colorTertiaryContainer">@color/cyber_tertiaryContainer</item>
+		<item name="colorOnTertiaryContainer">@color/cyber_onTertiaryContainer</item>
+		<item name="colorError">@color/cyber_error</item>
+		<item name="colorOnError">@color/cyber_onError</item>
+		<item name="colorErrorContainer">@color/cyber_errorContainer</item>
+		<item name="colorOnErrorContainer">@color/cyber_onErrorContainer</item>
+		<item name="android:colorBackground">@color/cyber_background</item>
+		<item name="colorOnBackground">@color/cyber_onBackground</item>
+		<item name="colorSurface">@color/cyber_surface</item>
+		<item name="colorOnSurface">@color/cyber_onSurface</item>
+		<item name="colorSurfaceVariant">@color/cyber_surfaceVariant</item>
+		<item name="colorOnSurfaceVariant">@color/cyber_onSurfaceVariant</item>
+		<item name="colorOutline">@color/cyber_outline</item>
+		<item name="colorOutlineVariant">@color/cyber_outlineVariant</item>
+		<item name="colorSurfaceInverse">@color/cyber_inverseSurface</item>
+		<item name="colorOnSurfaceInverse">@color/cyber_inverseOnSurface</item>
+		<item name="colorPrimaryInverse">@color/cyber_inversePrimary</item>
+		<item name="colorPrimaryFixed">@color/cyber_primaryFixed</item>
+		<item name="colorOnPrimaryFixed">@color/cyber_onPrimaryFixed</item>
+		<item name="colorPrimaryFixedDim">@color/cyber_primaryFixedDim</item>
+		<item name="colorOnPrimaryFixedVariant">@color/cyber_onPrimaryFixedVariant</item>
+		<item name="colorSecondaryFixed">@color/cyber_secondaryFixed</item>
+		<item name="colorOnSecondaryFixed">@color/cyber_onSecondaryFixed</item>
+		<item name="colorSecondaryFixedDim">@color/cyber_secondaryFixedDim</item>
+		<item name="colorOnSecondaryFixedVariant">@color/cyber_onSecondaryFixedVariant</item>
+		<item name="colorTertiaryFixed">@color/cyber_tertiaryFixed</item>
+		<item name="colorOnTertiaryFixed">@color/cyber_onTertiaryFixed</item>
+		<item name="colorTertiaryFixedDim">@color/cyber_tertiaryFixedDim</item>
+		<item name="colorOnTertiaryFixedVariant">@color/cyber_onTertiaryFixedVariant</item>
+		<item name="colorSurfaceDim">@color/cyber_surfaceDim</item>
+		<item name="colorSurfaceBright">@color/cyber_surfaceBright</item>
+		<item name="colorSurfaceContainerLowest">@color/cyber_surfaceContainerLowest</item>
+		<item name="colorSurfaceContainerLow">@color/cyber_surfaceContainerLow</item>
+		<item name="colorSurfaceContainer">@color/cyber_surfaceContainer</item>
+		<item name="colorSurfaceContainerHigh">@color/cyber_surfaceContainerHigh</item>
+		<item name="colorSurfaceContainerHighest">@color/cyber_surfaceContainerHighest</item>
+		<item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Loki.Cut.ExtraSmall</item>
+		<item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Loki.Cut.Small</item>
+		<item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Loki.Cut.Medium</item>
+		<item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Loki.Cut.Large</item>
+		<item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Loki.Cut.ExtraLarge</item>
+	</style>
+	<style name="ShapeAppearance.Loki.Cut.ExtraSmall" parent="">
+		<item name="cornerFamily">cut</item>
+		<item name="cornerSize">4dp</item>
+	</style>
+	<style name="ShapeAppearance.Loki.Cut.Small" parent="">
+		<item name="cornerFamily">cut</item>
+		<item name="cornerSize">8dp</item>
+	</style>
+	<style name="ShapeAppearance.Loki.Cut.Medium" parent="">
+		<item name="cornerFamily">cut</item>
+		<item name="cornerSize">10dp</item>
+	</style>
+	<style name="ShapeAppearance.Loki.Cut.Large" parent="">
+		<item name="cornerFamily">cut</item>
+		<item name="cornerSize">14dp</item>
+	</style>
+	<style name="ShapeAppearance.Loki.Cut.ExtraLarge" parent="">
+		<item name="cornerFamily">cut</item>
+		<item name="cornerSize">20dp</item>
+	</style>
 </resources>

@@ -13,6 +13,7 @@ enum class ColorScheme(
 	@StringRes val titleResId: Int,
 ) {
 
+	CYBERPUNK(R.style.ThemeOverlay_Kotatsu_Cyberpunk, R.string.theme_name_cyberpunk),
 	LOKI(R.style.ThemeOverlay_Kotatsu_Loki, R.string.theme_name_loki),
 	DEFAULT(R.style.ThemeOverlay_Kotatsu_Totoro, R.string.theme_name_totoro),
 	MONET(R.style.ThemeOverlay_Kotatsu_Monet, R.string.theme_name_dynamic),
@@ -30,7 +31,7 @@ enum class ColorScheme(
 	companion object {
 
 		val default: ColorScheme
-			get() = LOKI
+			get() = CYBERPUNK
 
 		/** Previous default before Expressive became the default for fresh installs. */
 		val legacyDefault: ColorScheme

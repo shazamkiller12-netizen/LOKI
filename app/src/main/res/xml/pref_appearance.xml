@@ -10,6 +10,13 @@
 			android:key="color_theme"
 			android:title="@string/color_theme" />
 
+		<SwitchPreferenceCompat
+			android:defaultValue="true"
+			android:icon="@drawable/ic_appearance"
+			android:key="cyber_effects"
+			android:summary="@string/cyber_effects_summary"
+			android:title="@string/cyber_effects" />
+
 		<ListPreference
 			android:defaultValue="2"
 			android:entries="@array/themes"

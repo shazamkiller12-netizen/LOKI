@@ -1,5 +1,8 @@
 package org.koitharu.kotatsu.core.ui
 
+import org.koitharu.kotatsu.core.ui.widgets.CyberEffectsView
+import org.koitharu.kotatsu.core.prefs.ColorScheme
+import android.view.ViewGroup
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -83,6 +86,16 @@ abstract class BaseActivity<B : ViewBinding> :
 	override fun onPostCreate(savedInstanceState: Bundle?) {
 		super.onPostCreate(savedInstanceState)
 		onBackPressedDispatcher.addCallback(actionModeDelegate)
+	}
+
+	override fun onResume() {
+		super.onResume()
+		val settings = entryPoint.settings
+		// Never drawn over pages being read
+		val isReader = javaClass.name.contains(".reader.")
+		val isEnabled = applyColorSchemeTheme && !isReader &&
+			settings.colorScheme == ColorScheme.CYBERPUNK && settings.isCyberEffectsEnabled
+		(window.decorView as? ViewGroup)?.let { CyberEffectsView.sync(it, isEnabled) }
 	}
 
 	override fun onNewIntent(intent: Intent) {

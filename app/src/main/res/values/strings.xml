@@ -1743,4 +1743,7 @@ Optional — skip it and you appear as anon.</string>
 	</string-array>
 	<string name="show_adult_section">Show hentai section</string>
 	<string name="show_adult_section_summary">Hentai sources and 18+ manga</string>
+	<string name="theme_name_cyberpunk">Cyberpunk</string>
+	<string name="cyber_effects">Cyberpunk effects</string>
+	<string name="cyber_effects_summary">Scanlines and a neon sweep, only with the Cyberpunk theme</string>
 </resources>

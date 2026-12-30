@@ -34,6 +34,7 @@ A restored backup may bring the old theme and settings with it; pick the Loki th
 - Defaults: floating navigation bar, exit confirmation, page numbers
 - Reader: Night dimmer and Warm light sliders (Settings > Reader; comic reader only, not text books)
 - App updates come from this repository's releases
+- Cyberpunk theme (default) with cut corners, scanlines and a neon sweep; switch under Appearance
 - "Show hentai section" switch on the main settings screen
 - LeakCanary removed from test builds
 - Access password asked on first launch (hash in main/ui/protect/PassKey.kt)
