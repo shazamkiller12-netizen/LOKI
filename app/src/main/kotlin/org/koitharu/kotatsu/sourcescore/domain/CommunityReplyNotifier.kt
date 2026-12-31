@@ -175,7 +175,7 @@ class CommunityReplyNotifier @Inject constructor(
 			context.resources.getQuantityString(R.plurals.community_replies_count, count, count)
 		}
 
-		val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(context, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setSmallIcon(R.drawable.ic_stat_comment)
 			.setContentTitle(title)
 			.setContentText(preview)

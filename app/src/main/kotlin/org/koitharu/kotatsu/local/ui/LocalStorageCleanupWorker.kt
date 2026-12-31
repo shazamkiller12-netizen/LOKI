@@ -62,7 +62,7 @@ class LocalStorageCleanupWorker @AssistedInject constructor(
 			.build()
 		NotificationManagerCompat.from(applicationContext).createNotificationChannel(channel)
 
-		val notification = NotificationCompat.Builder(applicationContext, WORKER_CHANNEL_ID)
+		val notification = NotificationCompat.Builder(applicationContext, WORKER_CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(title)
 			.setContentIntent(
 				PendingIntentCompat.getActivity(

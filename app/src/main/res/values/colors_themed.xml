@@ -479,7 +479,8 @@
 	<color name="loki_surfaceContainer">#E5F1F2</color>
 	<color name="loki_surfaceContainerHigh">#DFEBEC</color>
 	<color name="loki_surfaceContainerHighest">#D9E6E7</color>
-	<color name="loki_launcher_background">#07141C</color>
+	<color name="loki_launcher_background">#FCEE0A</color>
+	<color name="cyber_splash_background">#0A0A12</color>
 	<color name="cyber_primary">#6A6200</color>
 	<color name="cyber_onPrimary">#FFFFFF</color>
 	<color name="cyber_primaryContainer">#FCEE0A</color>

@@ -4,13 +4,14 @@
 	<style name="Base.V31.Kotatsu" parent="Base.V27.Kotatsu">
 		<item name="android:windowSplashScreenAnimatedIcon">@drawable/avd_splash</item>
 		<item name="android:windowSplashScreenAnimationDuration">@integer/splash_screen_duration</item>
-		<item name="android:windowSplashScreenBackground">@color/loki_launcher_background</item>
+		<item name="android:windowSplashScreenBackground">@color/cyber_splash_background</item>
 	</style>
 
-	<style name="Theme.Kotatsu.AppWidgetContainer" parent="@android:style/Theme.DeviceDefault.DayNight">
-		<item name="android:colorBackground">@color/m3_ref_palette_dynamic_secondary20</item>
-		<item name="android:panelColorBackground">@color/m3_ref_palette_dynamic_secondary40</item>
-		<item name="colorTertiary">@color/m3_ref_palette_dynamic_secondary40</item>
+	<style name="Theme.Kotatsu.AppWidgetContainer" parent="@android:style/Theme.DeviceDefault">
+		<item name="android:colorBackground">#0A0A12</item>
+		<item name="android:panelColorBackground">#151524</item>
+		<item name="android:textColorPrimary">#FCEE0A</item>
+		<item name="colorTertiary">#00F0FF</item>
 	</style>
 
 </resources>

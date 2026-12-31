@@ -53,7 +53,7 @@ class DownloadNotificationFactory @AssistedInject constructor(
 ) {
 
 	private val covers = HashMap<Manga, Drawable>() // TODO cache
-	private val builder = NotificationCompat.Builder(context, if (isSilent) CHANNEL_ID_SILENT else CHANNEL_ID_DEFAULT)
+	private val builder = NotificationCompat.Builder(context, if (isSilent) CHANNEL_ID_SILENT else CHANNEL_ID_DEFAULT).setColor(0xFFFCEE0A.toInt())
 	private val mutex = Mutex()
 
 	private val queueIntent = PendingIntentCompat.getActivity(

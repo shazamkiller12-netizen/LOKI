@@ -57,7 +57,7 @@ class LocalChaptersRemoveService : CoroutineIntentService() {
 	}
 
 	override fun IntentJobContext.onError(error: Throwable) {
-		val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(getString(R.string.error_occurred))
 			.setPriority(NotificationCompat.PRIORITY_DEFAULT)
 			.setDefaults(0)
@@ -84,7 +84,7 @@ class LocalChaptersRemoveService : CoroutineIntentService() {
 			.build()
 		manager.createNotificationChannel(channel)
 
-		val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(this, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(title)
 			.setPriority(NotificationCompat.PRIORITY_MIN)
 			.setDefaults(0)

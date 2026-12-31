@@ -84,7 +84,7 @@ class BackupService : BaseBackupRestoreService() {
 	}
 
 	private fun IntentJobContext.buildNotification(progress: Progress): Notification {
-		return NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		return NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(getString(R.string.creating_backup))
 			.setPriority(NotificationCompat.PRIORITY_HIGH)
 			.setDefaults(0)

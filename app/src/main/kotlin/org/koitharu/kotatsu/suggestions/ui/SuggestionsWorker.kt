@@ -172,7 +172,7 @@ class SuggestionsWorker @AssistedInject constructor(
 			.build()
 		notificationManager.createNotificationChannel(channel)
 
-		val notification = NotificationCompat.Builder(applicationContext, WORKER_CHANNEL_ID)
+		val notification = NotificationCompat.Builder(applicationContext, WORKER_CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(title)
 			.setContentIntent(
 				PendingIntentCompat.getActivity(
@@ -511,7 +511,7 @@ class SuggestionsWorker @AssistedInject constructor(
 
 		val id = manga.url.hashCode()
 		val title = applicationContext.getString(R.string.suggestion_manga, manga.title)
-		val builder = NotificationCompat.Builder(applicationContext, MANGA_CHANNEL_ID)
+		val builder = NotificationCompat.Builder(applicationContext, MANGA_CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 		val tagsText = manga.tags.joinToString(", ") { it.title }
 		with(builder) {
 			setContentText(tagsText)

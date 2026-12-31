@@ -337,8 +337,10 @@
 
 	<!-- App Widgets -->
 
-	<style name="Theme.Kotatsu.AppWidgetContainer" parent="@style/Theme.MaterialComponents.Light">
-		<item name="android:colorBackground">@color/kotatsu_background</item>
-		<item name="android:panelColorBackground">@color/kotatsu_primaryContainer</item>
+	<style name="Theme.Kotatsu.AppWidgetContainer" parent="@style/Theme.MaterialComponents">
+		<item name="android:colorBackground">#0A0A12</item>
+		<item name="android:panelColorBackground">#151524</item>
+		<item name="android:textColorPrimary">#FCEE0A</item>
+		<item name="colorTertiary">#00F0FF</item>
 	</style>
 </resources>

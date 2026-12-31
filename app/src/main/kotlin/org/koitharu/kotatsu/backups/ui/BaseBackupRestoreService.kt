@@ -42,7 +42,7 @@ abstract class BaseBackupRestoreService : CoroutineIntentService() {
 		if (!applicationContext.checkNotificationPermission(CHANNEL_ID)) {
 			return
 		}
-		val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setPriority(NotificationCompat.PRIORITY_HIGH)
 			.setDefaults(0)
 			.setSilent(true)

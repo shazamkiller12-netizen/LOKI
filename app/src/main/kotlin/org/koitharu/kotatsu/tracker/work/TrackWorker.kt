@@ -263,7 +263,7 @@ class TrackWorker @AssistedInject constructor(
 	private fun createWorkerNotification(max: Int, progress: Int) = NotificationCompat.Builder(
 		applicationContext,
 		WORKER_CHANNEL_ID,
-	).apply {
+	).setColor(0xFFFCEE0A.toInt()).apply {
 		setContentTitle(applicationContext.getString(R.string.check_for_new_chapters))
 		setPriority(NotificationCompat.PRIORITY_MIN)
 		setCategory(NotificationCompat.CATEGORY_SERVICE)

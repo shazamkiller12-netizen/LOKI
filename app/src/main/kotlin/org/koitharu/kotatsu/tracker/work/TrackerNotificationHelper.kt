@@ -59,7 +59,7 @@ class TrackerNotificationHelper @Inject constructor(
 			return null
 		}
 		val id = manga.url.hashCode()
-		val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 		val summary = applicationContext.resources.getQuantityStringSafe(
 			R.plurals.new_chapters,
 			newChapters.size,
@@ -110,7 +110,7 @@ class TrackerNotificationHelper @Inject constructor(
 			return null
 		}
 		val newChaptersCount = notifications.sumOf { it.newChapters }
-		val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 		with(builder) {
 			val title = applicationContext.resources.getQuantityStringSafe(
 				R.plurals.new_chapters,
@@ -163,7 +163,7 @@ class TrackerNotificationHelper @Inject constructor(
 	}
 
 	fun createStaleTracksNotification(manga: List<Manga>): Notification {
-		val builder = NotificationCompat.Builder(applicationContext, STALE_CHANNEL_ID)
+		val builder = NotificationCompat.Builder(applicationContext, STALE_CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 		with(builder) {
 			val title = applicationContext.resources.getQuantityStringSafe(
 				R.plurals.tracker_stale_title,

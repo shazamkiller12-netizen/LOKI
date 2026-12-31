@@ -167,7 +167,7 @@ class CaptchaHandler @Inject constructor(
 			manager.notify(TAG, exception.source.hashCode(), notification)
 		}
 		if (exceptions.size > 1) {
-			val groupNotification = NotificationCompat.Builder(context, CHANNEL_ID)
+			val groupNotification = NotificationCompat.Builder(context, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 				.setGroupSummary(true)
 				.setContentTitle(context.getString(R.string.captcha_required))
 				.setPriority(NotificationCompat.PRIORITY_LOW)
@@ -207,7 +207,7 @@ class CaptchaHandler @Inject constructor(
 		val discardIntent = Intent(ACTION_DISCARD)
 			.putExtra(AppRouter.KEY_SOURCE, exception.source.name)
 			.setData("source://${exception.source.name}".toUri())
-		val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(context, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(context.getString(R.string.captcha_required))
 			.setPriority(NotificationCompat.PRIORITY_LOW)
 			.setDefaults(0)

@@ -4,4 +4,5 @@
 	android:shape="rectangle">
 	<corners android:radius="@dimen/appwidget_corner_radius_inner" />
 	<solid android:color="?android:panelColorBackground" />
+	<stroke android:width="1.5dp" android:color="#00F0FF" />
 </shape>

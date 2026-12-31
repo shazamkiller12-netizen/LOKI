@@ -93,7 +93,7 @@ class RestoreService : BaseBackupRestoreService() {
 				?.let(::getString)
 			formatProgressText(fraction, sectionTitle, progress.sectionItemsProcessed)
 		}
-		return NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+		return NotificationCompat.Builder(applicationContext, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(getString(R.string.restoring_backup))
 			.setPriority(NotificationCompat.PRIORITY_HIGH)
 			.setDefaults(0)

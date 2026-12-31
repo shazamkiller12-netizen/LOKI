@@ -86,7 +86,7 @@ class AutoFixService : CoroutineIntentService() {
 			.build()
 		notificationManager.createNotificationChannel(channel)
 
-		val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(this, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setContentTitle(title)
 			.setPriority(NotificationCompat.PRIORITY_MIN)
 			.setDefaults(0)
@@ -111,7 +111,7 @@ class AutoFixService : CoroutineIntentService() {
 	}
 
 	private suspend fun buildNotification(startId: Int, result: Result<Pair<Manga, Manga?>>): Notification {
-		val notification = NotificationCompat.Builder(this, CHANNEL_ID)
+		val notification = NotificationCompat.Builder(this, CHANNEL_ID).setColor(0xFFFCEE0A.toInt())
 			.setPriority(NotificationCompat.PRIORITY_DEFAULT)
 			.setDefaults(0)
 			.setSilent(true)
