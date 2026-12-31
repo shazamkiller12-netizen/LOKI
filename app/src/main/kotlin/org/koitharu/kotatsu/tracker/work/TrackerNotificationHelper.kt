@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.tracker.work
 
+import org.koitharu.kotatsu.core.util.ext.buildCyber
 import android.app.Notification
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -69,23 +70,8 @@ class TrackerNotificationHelper @Inject constructor(
 			setContentText(summary)
 			setContentTitle(manga.title)
 			setNumber(newChapters.size)
-			setLargeIcon(
-				coil.execute(
-					ImageRequest.Builder(applicationContext)
-						.data(manga.coverUrl)
-						.mangaSourceExtra(manga.source)
-						.build(),
-				).toBitmapOrNull(),
-			)
 			setSmallIcon(R.drawable.ic_stat_book_plus)
 			setGroup(GROUP_NEW_CHAPTERS)
-			val style = NotificationCompat.InboxStyle(this)
-			for (chapter in newChapters) {
-				style.addLine(chapter.getLocalizedTitle(applicationContext.resources))
-			}
-			style.setSummaryText(manga.title)
-			style.setBigContentTitle(summary)
-			setStyle(style)
 			val intent = AppRouter.detailsIntent(applicationContext, manga)
 			setContentIntent(
 				PendingIntentCompat.getActivity(
@@ -100,7 +86,15 @@ class TrackerNotificationHelper @Inject constructor(
 			setShortcutId(manga.id.toString())
 			applyCommonSettings(this)
 		}
-		return NotificationInfo(id, TAG, builder.build(), manga, newChapters.size)
+		val cover = coil.execute(
+			ImageRequest.Builder(applicationContext)
+				.data(manga.coverUrl)
+				.mangaSourceExtra(manga.source)
+				.build(),
+		).toBitmapOrNull()
+		val chapterTitles = newChapters.joinToString("\n") { it.getLocalizedTitle(applicationContext.resources) }
+		val notification = builder.buildCyber(applicationContext, R.string.cyber_kicker_chapters, cover, chapterTitles)
+		return NotificationInfo(id, TAG, notification, manga, newChapters.size)
 	}
 
 	fun createGroupNotification(

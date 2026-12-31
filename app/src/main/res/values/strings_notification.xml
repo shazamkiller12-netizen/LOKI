@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="cyber_kicker_alert" translatable="false">// SECURITY ALERT</string>
+	<string name="cyber_kicker_download" translatable="false">// DATA TRANSFER</string>
+	<string name="cyber_kicker_chapters" translatable="false">// NEW INTEL</string>
+	<string name="cyber_kicker_suggestion" translatable="false">// TARGET FOUND</string>
+	<string name="cyber_kicker_reply" translatable="false">// INCOMING MESSAGE</string>
+</resources>

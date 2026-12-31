@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.download.ui.worker
 
+import org.koitharu.kotatsu.core.util.ext.buildCyber
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
@@ -128,10 +129,10 @@ class DownloadNotificationFactory @AssistedInject constructor(
 			builder.setContentText(context.getString(R.string.manga_downloading_))
 		}
 		builder.setProgress(1, 0, true)
-		builder.setSmallIcon(android.R.drawable.stat_sys_download)
+		builder.setSmallIcon(R.drawable.ic_stat_cyber_download)
 		builder.setContentIntent(queueIntent)
 		builder.setStyle(null)
-		builder.setLargeIcon(if (state != null) getCover(state.manga)?.toBitmap() else null)
+		val cover = if (state != null) getCover(state.manga)?.toBitmap() else null
 		builder.clearActions()
 		builder.setSubText(null)
 		builder.setShowWhen(false)
@@ -149,7 +150,7 @@ class DownloadNotificationFactory @AssistedInject constructor(
 				builder.setContentText(context.getString(R.string.download_complete))
 				builder.setContentIntent(createMangaIntent(context, state.localManga.manga))
 				builder.setAutoCancel(true)
-				builder.setSmallIcon(android.R.drawable.stat_sys_download_done)
+				builder.setSmallIcon(R.drawable.ic_stat_cyber_done)
 				builder.setCategory(null)
 				builder.setStyle(null)
 				builder.setOngoing(false)
@@ -200,7 +201,7 @@ class DownloadNotificationFactory @AssistedInject constructor(
 
 			state.error != null -> { // error, final state
 				builder.setProgress(0, 0, false)
-				builder.setSmallIcon(android.R.drawable.stat_notify_error)
+				builder.setSmallIcon(R.drawable.ic_stat_cyber_alert)
 				builder.setSubText(context.getString(R.string.error))
 				builder.setContentText(state.errorMessage)
 				builder.setAutoCancel(true)
@@ -232,7 +233,7 @@ class DownloadNotificationFactory @AssistedInject constructor(
 				builder.addAction(actionPause)
 			}
 		}
-		return builder.build()
+		return builder.buildCyber(context, R.string.cyber_kicker_download, cover)
 	}
 
 	private fun getProgressString(percent: Float, eta: Long, isStuck: Boolean): CharSequence? {

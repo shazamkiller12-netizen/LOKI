@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.sourcescore.domain
 
+import org.koitharu.kotatsu.core.util.ext.buildCyber
 import android.Manifest
 import android.app.Activity
 import android.app.Application
@@ -185,7 +186,7 @@ class CommunityReplyNotifier @Inject constructor(
 			.setContentIntent(openThreadIntent(newest))
 			.setAutoCancel(true)
 			.setSilent(true)
-			.build()
+			.buildCyber(context, R.string.cyber_kicker_reply)
 
 		runCatching { manager.notify(TAG, NOTIFICATION_ID, notification) }
 			.onFailure { Log.w(TAG, "Could not post the reply notification", it) }

@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.core.exceptions.resolve
 
+import org.koitharu.kotatsu.core.util.ext.buildCyber
 import android.Manifest
 import android.app.Notification
 import android.content.BroadcastReceiver
@@ -173,7 +174,7 @@ class CaptchaHandler @Inject constructor(
 				.setPriority(NotificationCompat.PRIORITY_LOW)
 				.setDefaults(0)
 				.setOnlyAlertOnce(true)
-				.setSmallIcon(R.drawable.ic_bot)
+				.setSmallIcon(R.drawable.ic_stat_cyber_alert)
 				.setGroup(GROUP_CAPTCHA)
 				.setContentIntent(
 					PendingIntentCompat.getActivities(
@@ -211,12 +212,11 @@ class CaptchaHandler @Inject constructor(
 			.setContentTitle(context.getString(R.string.captcha_required))
 			.setPriority(NotificationCompat.PRIORITY_LOW)
 			.setDefaults(0)
-			.setSmallIcon(R.drawable.ic_bot)
+			.setSmallIcon(R.drawable.ic_stat_cyber_alert)
 			.setGroup(GROUP_CAPTCHA)
 			.setOnlyAlertOnce(true)
 			.setAutoCancel(true)
 			.setDeleteIntent(PendingIntentCompat.getBroadcast(context, 0, discardIntent, 0, false))
-			.setLargeIcon(getFavicon(exception.source))
 			.setVisibility(
 				if (exception.source.isNsfw()) {
 					NotificationCompat.VISIBILITY_SECRET
@@ -245,7 +245,7 @@ class CaptchaHandler @Inject constructor(
 				actionIntent,
 			)
 		}
-		return notification.build()
+		return notification.buildCyber(context, R.string.cyber_kicker_alert, getFavicon(exception.source))
 	}
 
 	private fun String.toMangaSourceOrNull() = MangaSource(this).takeUnless { it == UnknownMangaSource }

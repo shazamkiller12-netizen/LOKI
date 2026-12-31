@@ -1,5 +1,6 @@
 package org.koitharu.kotatsu.suggestions.ui
 
+import org.koitharu.kotatsu.core.util.ext.buildCyber
 import android.Manifest
 import android.app.ActivityManager
 import android.app.PendingIntent
@@ -517,14 +518,6 @@ class SuggestionsWorker @AssistedInject constructor(
 			setContentText(tagsText)
 			setContentTitle(title)
 			setGroup(GROUP_SUGGESTION)
-			setLargeIcon(
-				coil.execute(
-					ImageRequest.Builder(applicationContext)
-						.data(manga.coverUrl)
-						.mangaSourceExtra(manga.source)
-						.build(),
-				).toBitmapOrNull(),
-			)
 			setSmallIcon(R.drawable.ic_stat_suggestion)
 			val description = manga.description?.parseAsHtml(HtmlCompat.FROM_HTML_MODE_COMPACT)?.sanitize()
 			if (!description.isNullOrBlank()) {
@@ -592,7 +585,13 @@ class SuggestionsWorker @AssistedInject constructor(
 				),
 			)
 		}
-		notificationManager.notify(TAG, id, builder.build())
+		val cover = coil.execute(
+			ImageRequest.Builder(applicationContext)
+				.data(manga.coverUrl)
+				.mangaSourceExtra(manga.source)
+				.build(),
+		).toBitmapOrNull()
+		notificationManager.notify(TAG, id, builder.buildCyber(applicationContext, R.string.cyber_kicker_suggestion, cover))
 	}
 
 	@FloatRange(from = 0.0, to = 1.0)
