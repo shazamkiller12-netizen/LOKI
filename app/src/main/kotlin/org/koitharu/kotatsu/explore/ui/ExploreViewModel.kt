@@ -167,6 +167,16 @@ class ExploreViewModel @Inject constructor(
 		}
 	}
 
+	/** Sources of a preset have no order of their own, so they cannot be rearranged. */
+	val isReorderSupported: Boolean
+		get() = settings.activeSourcePresetId == 0L
+
+	fun saveSourcesOrder(sources: List<MangaSource>) {
+		launchJob(Dispatchers.Default) {
+			sourcesRepository.setManualOrder(sources)
+		}
+	}
+
 	fun respondSuggestionTip(isAccepted: Boolean) {
 		settings.isSuggestionsEnabled = isAccepted
 		settings.closeTip(TIP_SUGGESTIONS)

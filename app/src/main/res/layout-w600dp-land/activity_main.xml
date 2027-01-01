@@ -84,7 +84,16 @@
 
 		</com.google.android.material.appbar.AppBarLayout>
 
-		<com.google.android.material.search.SearchView
+		<!-- Lists scroll under the status bar: this keeps their text from running into the clock -->
+	<org.koitharu.kotatsu.core.ui.widgets.WindowInsetHolder
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_gravity="top"
+		android:alpha="0.94"
+		android:background="?android:attr/colorBackground"
+		android:importantForAccessibility="no" />
+
+	<com.google.android.material.search.SearchView
 			android:id="@+id/search_view"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"

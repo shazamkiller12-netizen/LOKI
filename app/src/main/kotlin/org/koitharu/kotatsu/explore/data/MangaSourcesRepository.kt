@@ -253,6 +253,21 @@ class MangaSourcesRepository @Inject constructor(
 		}
 	}
 
+	/**
+	 * Keeps the order the user has dragged the listed sources into. Sources that are not listed (disabled or hidden
+	 * ones) keep their places.
+	 */
+	suspend fun setManualOrder(listed: List<MangaSource>) {
+		db.withTransaction {
+			val all = dao.findAll(false, SourcesSortOrder.MANUAL).map { it.source }
+			for ((index, name) in mergeSourceOrder(all, listed.map { it.name }).withIndex()) {
+				dao.setSortKey(name, index)
+			}
+		}
+		// Only now, so that the list is never shown with the old positions
+		settings.sourcesSortOrder = SourcesSortOrder.MANUAL
+	}
+
 	fun observeHasNewSources(): Flow<Boolean> = combine(observeIsNsfwDisabled(), observeParsers()) { skipNsfw, _ ->
 		val sources = dao.findAllFromVersion(BuildConfig.VERSION_CODE).toSources(skipNsfw, null)
 		sources.isNotEmpty() && sources.size != allMangaSources.size
@@ -334,7 +349,7 @@ class MangaSourcesRepository @Inject constructor(
 	suspend fun setIsPinned(sources: Collection<MangaSource>, isPinned: Boolean): ReversibleHandle {
 		setSourcesPinnedImpl(sources, isPinned)
 		return ReversibleHandle {
-			setSourcesEnabledImpl(sources, !isPinned)
+			setSourcesPinnedImpl(sources, !isPinned)
 		}
 	}
 

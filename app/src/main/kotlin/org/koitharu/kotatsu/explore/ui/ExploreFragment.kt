@@ -1,5 +1,9 @@
 package org.koitharu.kotatsu.explore.ui
 
+import org.koitharu.kotatsu.core.util.ext.getItem
+import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.core.content.getSystemService
+import android.view.accessibility.AccessibilityManager
 import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
@@ -58,6 +62,7 @@ class ExploreFragment :
 	private val viewModel by viewModels<ExploreViewModel>()
 	private var exploreAdapter: ExploreAdapter? = null
 	private var sourceSelectionController: ListSelectionController? = null
+	private var reorderHelper: ItemTouchHelper? = null
 
 	override val recyclerView: RecyclerView?
 		get() = viewBinding?.recyclerView
@@ -83,6 +88,7 @@ class ExploreFragment :
 			SpanSizeResolver(this, resources.getDimensionPixelSize(R.dimen.explore_grid_width)).attach()
 			addItemDecoration(TypedListSpacingDecoration(context, false))
 			checkNotNull(sourceSelectionController).attachToRecyclerView(this)
+			reorderHelper = ItemTouchHelper(SourceReorderCallback()).also { it.attachToRecyclerView(this) }
 		}
 		addMenuProvider(ExploreMenuProvider(requireContext(), router))
 		viewModel.content.observe(viewLifecycleOwner, checkNotNull(exploreAdapter))
@@ -110,6 +116,7 @@ class ExploreFragment :
 	override fun onDestroyView() {
 		super.onDestroyView()
 		sourceSelectionController = null
+		reorderHelper = null
 		exploreAdapter = null
 	}
 
@@ -172,12 +179,25 @@ class ExploreFragment :
 	}
 
 	override fun onItemLongClick(item: MangaSourceItem, view: View): Boolean {
+		// Hold and move rearranges, hold and let go selects. With a selection running, or with a screen reader,
+		// which cannot drag, a long click only selects.
+		val holder = viewBinding?.recyclerView?.findContainingViewHolder(view)
+		val helper = reorderHelper
+		if (holder != null && helper != null && canDrag(item) && sourceSelectionController?.count == 0 &&
+			view.context.getSystemService<AccessibilityManager>()?.isTouchExplorationEnabled != true
+		) {
+			helper.startDrag(holder)
+			return true
+		}
 		return sourceSelectionController?.onItemLongClick(view, item.id) == true
 	}
 
 	override fun onItemContextClick(item: MangaSourceItem, view: View): Boolean {
 		return sourceSelectionController?.onItemContextClick(view, item.id) == true
 	}
+
+	private fun canDrag(item: MangaSourceItem) =
+		viewModel.isReorderSupported && item.source.mangaSource !is ExternalMangaSource
 
 	override fun onRetryClick(error: Throwable) = Unit
 
@@ -290,5 +310,76 @@ class ExploreFragment :
 			Intent.ACTION_UNINSTALL_PACKAGE
 		}
 		context?.startActivity(Intent(action, uri))
+	}
+
+	private inner class SourceReorderCallback : ItemTouchHelper.SimpleCallback(
+		ItemTouchHelper.UP or ItemTouchHelper.DOWN or ItemTouchHelper.START or ItemTouchHelper.END,
+		0,
+	) {
+
+		private var draggedId = 0L
+		private var isMoved = false
+
+		override fun isLongPressDragEnabled() = false
+
+		override fun canDropOver(
+			recyclerView: RecyclerView,
+			current: RecyclerView.ViewHolder,
+			target: RecyclerView.ViewHolder,
+		): Boolean {
+			val from = current.getItem(MangaSourceItem::class.java) ?: return false
+			val to = target.getItem(MangaSourceItem::class.java) ?: return false
+			// Pinned sources are always listed first, so nothing moves across that line
+			return canDrag(to) && from.source.isPinned == to.source.isPinned
+		}
+
+		override fun onMove(
+			recyclerView: RecyclerView,
+			viewHolder: RecyclerView.ViewHolder,
+			target: RecyclerView.ViewHolder,
+		): Boolean {
+			val from = viewHolder.bindingAdapterPosition
+			val to = target.bindingAdapterPosition
+			if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) {
+				return false
+			}
+			exploreAdapter?.reorderItems(from, to)
+			isMoved = true
+			return true
+		}
+
+		override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
+
+		override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+			super.onSelectedChanged(viewHolder, actionState)
+			if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null) {
+				draggedId = viewHolder.getItem(MangaSourceItem::class.java)?.id ?: 0L
+				isMoved = false
+				viewHolder.itemView.animate().scaleX(DRAG_SCALE).scaleY(DRAG_SCALE).start()
+			}
+		}
+
+		override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
+			super.clearView(recyclerView, viewHolder)
+			viewHolder.itemView.animate().scaleX(1f).scaleY(1f).start()
+			val id = draggedId
+			draggedId = 0L
+			if (id == 0L) {
+				return
+			}
+			if (isMoved) {
+				val order = exploreAdapter?.items.orEmpty().mapNotNull { item ->
+					(item as? MangaSourceItem)?.source?.mangaSource?.takeUnless { it is ExternalMangaSource }
+				}
+				viewModel.saveSourcesOrder(order)
+			} else if (isResumed) {
+				sourceSelectionController?.startSelection(id)
+			}
+		}
+	}
+
+	private companion object {
+
+		const val DRAG_SCALE = 1.12f
 	}
 }

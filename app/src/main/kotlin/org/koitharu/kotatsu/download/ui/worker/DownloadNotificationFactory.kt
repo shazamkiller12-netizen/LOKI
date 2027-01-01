@@ -44,6 +44,8 @@ import androidx.appcompat.R as appcompatR
 private const val CHANNEL_ID_DEFAULT = "download"
 private const val CHANNEL_ID_SILENT = "download_bg"
 private const val GROUP_ID = "downloads"
+private const val COLOR_CARD = 0xFF0A0A12.toInt()
+private const val COLOR_ACCENT = 0xFFFCEE0A.toInt()
 
 class DownloadNotificationFactory @AssistedInject constructor(
 	@LocalizedAppContext private val context: Context,
@@ -233,6 +235,10 @@ class DownloadNotificationFactory @AssistedInject constructor(
 				builder.addAction(actionPause)
 			}
 		}
+		// Android lets only an ongoing task colour the whole panel. In the card's own colour, the two read as one bar.
+		val isOngoing = state == null || (state.localManga == null && (state.isStopped || state.isPaused || state.error == null))
+		builder.setColorized(isOngoing)
+		builder.setColor(if (isOngoing) COLOR_CARD else COLOR_ACCENT)
 		return builder.buildCyber(context, R.string.cyber_kicker_download, cover)
 	}
 
