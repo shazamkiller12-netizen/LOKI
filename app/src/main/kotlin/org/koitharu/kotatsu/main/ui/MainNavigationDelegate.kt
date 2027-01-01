@@ -209,6 +209,12 @@ class MainNavigationDelegate(
 		return true
 	}
 
+	/** Which section the fragment is, if it is one. */
+	fun sectionOf(fragment: Fragment): NavItem? {
+		val id = getItemId(fragment)
+		return NavItem.entries.find { it.id == id }
+	}
+
 	private fun getItemId(fragment: Fragment) = when (fragment) {
 		is HistoryListFragment -> R.id.nav_history
 		is FavouritesContainerFragment -> R.id.nav_favorites

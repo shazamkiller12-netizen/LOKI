@@ -7,6 +7,23 @@
 	android:layout_height="match_parent"
 	tools:context=".main.ui.MainActivity">
 
+	<!-- The picture chosen for the section, and the shade over it that keeps text readable -->
+	<ImageView
+		android:id="@+id/imageView_background"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:importantForAccessibility="no"
+		android:scaleType="centerCrop"
+		android:visibility="gone" />
+
+	<View
+		android:id="@+id/view_backgroundDim"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="?android:attr/colorBackground"
+		android:importantForAccessibility="no"
+		android:visibility="gone" />
+
 	<androidx.fragment.app.FragmentContainerView
 		android:id="@id/container"
 		android:layout_width="match_parent"

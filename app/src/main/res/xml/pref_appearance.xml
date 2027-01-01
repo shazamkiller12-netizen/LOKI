@@ -17,6 +17,13 @@
 			android:summary="@string/cyber_effects_summary"
 			android:title="@string/cyber_effects" />
 
+		<Preference
+			android:fragment="org.koitharu.kotatsu.settings.BackgroundSettingsFragment"
+			android:icon="@drawable/ic_appearance"
+			android:key="background_pictures"
+			android:summary="@string/background_pictures_summary"
+			android:title="@string/background_pictures" />
+
 		<ListPreference
 			android:defaultValue="2"
 			android:entries="@array/themes"

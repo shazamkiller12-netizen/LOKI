@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="background_pictures">Background pictures</string>
+	<string name="background_pictures_summary">A picture behind each section</string>
+	<string name="background_dim">Darken picture (%)</string>
+	<string name="background_all">All screens</string>
+	<string name="background_same">Same as all screens</string>
+	<string name="background_visor">Neon visor</string>
+	<string name="background_dancer">Neon dancer</string>
+	<string name="background_crimson">Crimson portrait</string>
+	<string name="background_pick">Choose from phone…</string>
+	<string name="background_own">Your own picture</string>
+	<string name="background_none">No picture</string>
+	<string name="background_failed">That picture could not be opened</string>
+</resources>

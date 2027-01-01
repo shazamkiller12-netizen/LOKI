@@ -1,5 +1,9 @@
 package org.koitharu.kotatsu.main.ui
 
+import org.koitharu.kotatsu.core.background.Backgrounds
+import org.koitharu.kotatsu.core.background.BackgroundChoice
+import kotlinx.coroutines.Job
+import android.widget.ImageView
 import android.Manifest
 import android.app.BackgroundServiceStartNotAllowedException
 import android.app.ServiceStartNotAllowedException
@@ -157,6 +161,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 		}
 	}
 	private lateinit var navigationDelegate: MainNavigationDelegate
+	private var backgroundJob: Job? = null
 	private lateinit var fadingAppbarMediator: FadingAppbarMediator
 	private lateinit var myCommentsBadge: OptionsMenuBadgeHelper
 	private var isCommunityEnabled: Boolean = false
@@ -193,6 +198,11 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 			settings = settings,
 		)
 		navigationDelegate.addOnFragmentChangedListener(this)
+		// Before onCreate, which already reports the first section
+		navigationDelegate.addOnFragmentChangedListener { fragment, _ -> showBackground(fragment) }
+		settings.observe(*Backgrounds.keys).onEach {
+			navigationDelegate.primaryFragment?.let(::showBackground)
+		}.launchIn(lifecycleScope)
 		navigationDelegate.onCreate(this, savedInstanceState)
 		viewBinding.textViewTitle?.let { tv ->
 			navigationDelegate.observeTitle().observe(this) { tv.text = it }
@@ -287,6 +297,36 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 		viewBinding.searchView.addTransitionListener(this)
 		viewBinding.searchView.addTransitionListener(exitCallback)
 		initSearch()
+	}
+
+	/** Puts the picture chosen for the section behind the whole screen. */
+	private fun showBackground(fragment: Fragment) {
+		val image = viewBinding.root.findViewById<ImageView>(R.id.imageView_background) ?: return
+		val dim = viewBinding.root.findViewById<View>(R.id.view_backgroundDim) ?: return
+		val section = navigationDelegate.sectionOf(fragment)
+		val choice = Backgrounds.usable(
+			this,
+			section?.let { Backgrounds.choiceFor(settings, it) } ?: BackgroundChoice.NONE,
+		)
+		val isShown = choice != BackgroundChoice.NONE
+		image.isVisible = isShown
+		dim.isVisible = isShown
+		dim.alpha = settings.backgroundDim / 100f
+		if (!isShown) {
+			backgroundJob?.cancel()
+			image.setImageDrawable(null)
+			image.tag = null
+			return
+		}
+		if (image.tag == choice) {
+			return
+		}
+		image.tag = choice
+		backgroundJob?.cancel()
+		backgroundJob = lifecycleScope.launch {
+			val bitmap = withContext(Dispatchers.IO) { Backgrounds.load(applicationContext, choice) }
+			image.setImageBitmap(bitmap)
+		}
 	}
 
 	private fun showDonationReminderIfDue() {

@@ -429,6 +429,15 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 			return policy.isNetworkAllowed(connectivityManager)
 		}
 
+	/** See [org.koitharu.kotatsu.core.background.BackgroundChoice]. */
+	fun getBackground(key: String): String? = prefs.getString(key, null)
+
+	fun setBackground(key: String, value: String) = prefs.edit { putString(key, value) }
+
+	/** How much the background picture is darkened, in percent, so that text stays readable. */
+	val backgroundDim: Int
+		get() = prefs.getInt(KEY_BACKGROUND_DIM, 60).coerceIn(0, 90)
+
 	var sourcesSortOrder: SourcesSortOrder
 		get() = prefs.getEnumValue(KEY_SOURCES_ORDER, SourcesSortOrder.SCORE)
 		set(value) = prefs.edit { putEnumValue(KEY_SOURCES_ORDER, value) }
@@ -1163,6 +1172,7 @@ class AppSettings @Inject constructor(@ApplicationContext context: Context) {
 		private const val NAV_ITEMS_MAX_WITH_STATS = 6
 		const val KEY_PREFETCH_CONTENT = "prefetch_content"
 		const val KEY_APP_LOCALE = "app_locale"
+		const val KEY_BACKGROUND_DIM = "bg_dim"
 		const val KEY_SOURCES_GRID = "sources_grid"
 		const val KEY_UPDATES_UNSTABLE = "updates_unstable"
 		const val KEY_TIPS_CLOSED = "tips_closed"

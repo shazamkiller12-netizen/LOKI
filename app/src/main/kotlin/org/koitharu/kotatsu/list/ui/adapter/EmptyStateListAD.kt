@@ -1,5 +1,8 @@
 package org.koitharu.kotatsu.list.ui.adapter
 
+import org.koitharu.kotatsu.core.util.ext.findActivity
+import org.koitharu.kotatsu.R
+import android.view.View
 import androidx.core.view.isVisible
 import com.hannesdorfmann.adapterdelegates4.dsl.adapterDelegateViewBinding
 import org.koitharu.kotatsu.core.util.ext.setTextAndVisible
@@ -18,7 +21,9 @@ fun emptyStateListAD(
 	}
 
 	bind {
-		if (item.icon == 0) {
+		// Over a background picture the drawing would only cover it
+		val hasPicture = context.findActivity()?.findViewById<View>(R.id.imageView_background)?.isVisible == true
+		if (item.icon == 0 || hasPicture) {
 			binding.icon.isVisible = false
 			binding.icon.disposeImage()
 		} else {
